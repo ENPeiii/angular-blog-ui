@@ -38,4 +38,9 @@ export interface PostLatestItem {
    * 文章標題
    */
   title: string;
+
+  /**
+   * 所屬主題 ID（null 表示非主題文章）
+   */
+  topicId: string | null;
 }

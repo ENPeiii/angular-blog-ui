@@ -38,7 +38,7 @@ export class Index {
           date: post.createdAt,
           tags: post.tags.map((t) => ({ name: t.name, tagId: t.id })),
           summary: post.content,
-          postUrl: `/blog/${post.id}`,
+          postUrl: post.topicId ? `/topics/${post.topicId}/${post.id}` : `/blog/${post.id}`,
         })),
       })),
     );
