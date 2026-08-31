@@ -62,7 +62,7 @@
 >
   @if (changePag().previous) {
     <a
-      [routerLink]="[baseurl(), changePag().previous?.id]"
+      [routerLink]="[baseurl(), $safeNavigationMigration(changePag().previous?.id)]"
       class="group flex items-center gap-3 text-dark-50 hover:text-white transition-colors mr-auto md:mr-0"
     >
       <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform" aria-hidden="true"></i>
@@ -77,7 +77,7 @@
 
   @if (changePag().next) {
     <a
-      [routerLink]="[baseurl(), changePag().next?.id]"
+      [routerLink]="[baseurl(), $safeNavigationMigration(changePag().next?.id)]"
       class="group flex items-center gap-3 text-dark-50 hover:text-white transition-colors ml-auto md:ml-0"
     >
       <div class="text-right">
