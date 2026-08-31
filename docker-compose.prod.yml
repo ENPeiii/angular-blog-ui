@@ -9,4 +9,8 @@ services:
     environment:
       PORT: 4000
       NODE_ENV: production
+      # @angular/ssr v22 新增的 Host header 白名單防護（防 SSRF/DNS rebinding），
+      # 預設空清單會擋掉所有請求，包含正式站自己的網域，這裡要明確放行。
+      # https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf
+      NG_ALLOWED_HOSTS: enpei.com.tw,www.enpei.com.tw
 
