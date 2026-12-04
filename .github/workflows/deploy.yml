@@ -41,7 +41,9 @@ jobs:
             set -e
             CERT_PATH="/etc/letsencrypt/live/enpei.com.tw/fullchain.pem"
 
-            if [ ! -f "$CERT_PATH" ]; then
+            # /etc/letsencrypt/live 只有 root 可讀，要用 sudo test 判斷，
+            # 否則一般使用者永遠看不到憑證 → 每次部署都誤判為首次並重跑 apt-get / certbot
+            if ! sudo test -f "$CERT_PATH"; then
               echo "=== First-time: installing nginx + certbot ==="
               sudo apt-get update -qq
               sudo apt-get install -y -qq nginx certbot python3-certbot-nginx
