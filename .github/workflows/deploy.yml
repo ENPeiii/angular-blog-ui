@@ -12,7 +12,10 @@ jobs:
   deploy-to-gcp:
     runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    # 一旦寫了 permissions，沒列出的權限都會變成 none。
+    # contents: read 讓 actions/checkout 能讀私有 repo（公開 repo 不需要，私有 repo 少了會出現 "Repository not found"）
     permissions:
+      contents: read
       packages: read
 
     steps:
