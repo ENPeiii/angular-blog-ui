@@ -4,13 +4,22 @@ services:
     image: ghcr.io/enpeiii/angular-blog-ui:latest
     container_name: angular_blog_ui
     restart: unless-stopped
+    # VM 只有 1GB RAM：限制容器上限，超量時只砍這個容器並自動重啟，不拖垮整台 VM
+    mem_limit: 512m
+    # Docker log 輪替：最多保留 3 個 10MB 的 log 檔，避免硬碟被 log 塞滿
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "127.0.0.1:4000:4000"
     environment:
       PORT: 4000
       NODE_ENV: production
+      # Node heap 上限需低於 mem_limit，讓 V8 先做 GC 而不是直接被系統砍掉
+      NODE_OPTIONS: --max-old-space-size=320
       # @angular/ssr v22 新增的 Host header 白名單防護（防 SSRF/DNS rebinding），
       # 預設空清單會擋掉所有請求，包含正式站自己的網域，這裡要明確放行。
       # https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf
       NG_ALLOWED_HOSTS: enpei.com.tw,www.enpei.com.tw
-
